@@ -14,42 +14,28 @@
  * }
  */
 class Solution {
-    TreeNode pre;
-    TreeNode f;
-    TreeNode m;
-    TreeNode la;
+    int i=0;
     public void recoverTree(TreeNode root) {
-        pre=null;
-        f=null;
-        m=null;
-        la=null;
-        help(root);
-        if(f!=null && la!=null){
-            int tmp =f.val;
-            f.val=la.val;
-            la.val=tmp;
-        }
-        else if(f!=null && m!=null){
-             int tmp =f.val;
-            f.val=m.val;
-            m.val=tmp;
-        }
+        List<Integer> li =new ArrayList<>();
+        help1(root,li);
+        Collections.sort(li);
+        i=0;
+        help2(li,root);
 
     }
-
-    public void help(TreeNode root){
+    public void help1(TreeNode root, List<Integer> li){
         if(root==null) return;
-        help(root.left);
-        if(pre!=null && pre.val>root.val){
-            if(f==null){
-                f=pre;
-                m=root;
-            }
-            else{
-                la=root;
-            }
-        }
-        pre=root;
-        help(root.right);
+        help1(root.left,li);
+        li.add(root.val);
+        help1(root.right,li);
+    }
+    
+    public void help2(List<Integer> li,TreeNode root){
+        if(root==null) return;
+        
+        help2(li,root.left);
+        root.val =li.get(i);
+        i++;
+        help2(li,root.right);
     }
 }
