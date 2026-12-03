@@ -14,29 +14,28 @@
  * }
  */
 class BSTIterator {
-    List<Integer> li;
-    int idx=0;
+    Stack<TreeNode> st;
     public BSTIterator(TreeNode root) {
-        li = new ArrayList<>();
-        idx=0;
-        help(root); 
+          st = new Stack();  
+          push(root);   
     }
     
     public int next() {
-        int ans = li.get(idx);
-        idx++;
-        return ans;
+             TreeNode curr =st.pop();
+             if(curr.right!=null){
+                push(curr.right);
+             }
+             return curr.val;
+    }
+    public void push(TreeNode root){
+        while(root!=null){
+            st.add(root);
+            root=root.left;
+        }
     }
     
     public boolean hasNext() {
-        return idx<li.size();
-    }
-
-    public void help(TreeNode root){
-        if(root==null) return;
-        help(root.left);
-        li.add(root.val);
-        help(root.right);
+        return !st.isEmpty();
     }
 }
 
